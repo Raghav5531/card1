@@ -1,0 +1,282 @@
+/* =========================
+   GLOBAL RESET & PAGE SETUP
+   ========================= */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Center everything safely */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* =========================
+   CARD CONTAINER
+   ========================= */
+
+.valentines_card {
+    position: relative;
+    width: 520px;
+    height: 900px;
+    perspective: 2500px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.front_card,
+.inside_card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+
+    /* Soft blush base */
+    background-color: #e6d291;
+
+    /* Subtle heart pattern */
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,105,180,0.06) 2%, transparent 2%),
+        radial-gradient(circle at 85% 30%, rgba(255,105,180,0.05) 2%, transparent 2%),
+        radial-gradient(circle at 40% 75%, rgba(255,105,180,0.05) 2%, transparent 2%);
+
+    background-size: cover;
+
+    box-shadow: 0 25px 45px rgba(255, 20, 147, 0.45);
+    text-align: center;
+
+    transform-origin: left;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+    transition: transform 1.4s ease;
+}
+
+/* Blank back of every page (must match front) */
+.front_card::after,
+.inside_card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-color: #e6d291;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,105,180,0.06) 2%, transparent 2%),
+        radial-gradient(circle at 85% 30%, rgba(255,105,180,0.05) 2%, transparent 2%),
+        radial-gradient(circle at 40% 75%, rgba(255,105,180,0.05) 2%, transparent 2%);
+
+    background-size: cover;
+
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+}
+
+
+/* =========================
+   PAGE STACK ORDER
+   ========================= */
+
+.front_card { z-index: 6; }
+#page1 { z-index: 5; }
+#page2 { z-index: 4; }
+#page3 { z-index: 3; }
+#page4 { z-index: 2; }
+
+/* =========================
+   PAGE FLIP
+   ========================= */
+
+.flip {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+/* =========================
+   IMAGES
+   ========================= */
+
+.front_img {
+    width: 100%;
+    max-width: 420px;
+    margin: 40px auto 20px;
+}
+
+.inside_img {
+    width: 320px;
+    margin-top: 90px;
+}
+
+/* =========================
+   TEXT STYLING (BIGGER)
+   ========================= */
+
+.front_text,
+.inside_text {
+    color: #A60657;
+
+    /* Increased base size */
+    font-size: 30px;
+
+    line-height: 1.5;
+    padding: 15px 25px;
+}
+
+/* Headings Bigger */
+h2 {
+    font-size: 42px;
+    margin: 22px 0;
+}
+
+h3 {
+    font-size: 34px;
+    margin: 18px 0;
+}
+
+h4 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+
+/* =========================
+   AUDIO & VIDEO
+   ========================= */
+
+audio {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.last-song {
+    margin-bottom: 25px;
+}
+
+.love-video {
+    width: 95%;              /* almost full page width */
+    max-width: 480px;        /* keeps it inside the card */
+    height: auto;
+
+    max-height: 600px;       /* much taller */
+    
+    border-radius: 18px;
+    margin-top: 60px;        /* pushes it nicely down */
+    margin-bottom: 20px;
+
+    box-shadow: 0 15px 35px rgba(255, 20, 147, 0.45);
+}
+
+
+/* =========================
+   BUTTONS (YES / NO)
+   ========================= */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+button {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    padding: 12px 34px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+
+    box-shadow: 0 10px 24px rgba(255, 20, 147, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 14px 30px rgba(255, 20, 147, 0.6);
+}
+
+#noBtn {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+
+/* =========================
+   RESULT TEXT
+   ========================= */
+
+#resultText {
+    display: none;
+    margin-top: 35px;
+    font-size: 38px;
+    color: #ff1493;
+}
+
+/* =========================
+   HEART ANIMATION
+   ========================= */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 32px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   RESPONSIVE (MOBILE)
+   ========================= */
+
+@media (max-width: 600px) {
+    .valentines_card {
+        width: 90vw;
+        height: 85vh;
+    }
+
+    h2 { font-size: 30px; }
+    h3 { font-size: 24px; }
+    h4 { font-size: 22px; }
+
+    .buttons {
+        gap: 16px;
+    }
+
+    button {
+        font-size: 26px;
+        padding: 10px 28px;
+    }
+}
+
+#page4 .inside_text {
+    height: 100%;
+    display: flex;
+    justify-content: center;   /* horizontal center */
+    align-items: center;       /* vertical center */
+    text-align: center;
+}
+
+#page4 h3 {
+    max-width: 420px;          /* keeps it like a letter block */
+    font-size: 26px;
+    line-height: 1.6;
+}
+

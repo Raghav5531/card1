@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentines Day 2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vday.css">
+</head>
+
+<body>
+
+<div class="valentines_card" onclick="nextPage()">
+
+    <!-- COVER PAGE -->
+    <div class="front_card">
+        <!-- MUSIC ON COVER -->
+        <audio controls>
+            <source src="MadeForMe.mp3" type="audio/mp3">
+        </audio>
+
+        <img src="vday.png" class="front_img">
+        <div class="front_text">
+            <h3>Sending you a special delivery of love mail...</h3>
+        </div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="inside_card" id="page1">
+        <img src="inside.png" class="inside_img">
+        <div class="inside_text">
+            <h4>...straight from my heart of someone who adores you more than words can say.</h4>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="inside_card" id="page2">
+        <div class="inside_text">
+            <h3>You make ordinary moments feel extraordinary...There’s something about you that feels familiar in the best way. Like home, but not a place, a feeling. With you, I don’t feel rushed or uncertain. I feel steady, understood, and strangely at peace. There’s a spark in the way you look at me, a warmth in the way you speak, and a closeness I never feel forced to question. Baby, it's simply impossible to put into words how special you are to me and how you carry a ray of light in any place you go...Baby we have had a special journey, so why not recap it... 💕</h3>
+        </div>
+    </div>
+
+
+    <!-- PAGE 3 -->
+    <div class="inside_card" id="page3">
+        <div class="inside_text">
+            <!-- VIDEO -->
+        <video controls class="love-video">
+            <source src="memory.mp4" type="video/mp4">
+        </video>
+        <h3>A special journey of a very special couple...</h3>
+        </div>
+    </div>
+
+
+    <!-- PAGE 4 -->
+    <div class="inside_card" id="page4">
+        <div class="inside_text">
+
+            <h3>Happy Valentine’s Day...ALMOST...So before that special day arrives, I know you have been waiting more than patiently for me to Ask you a veryyyy special question, and since this card and video reminded us of what all has come before...What better way to ask the question than to show you how we have grown with each other...holding hands JUST REMEMBER...I LOVE YOU...Always Have, Forever Will ❤️</h3>
+        </div>
+    </div>
+
+    <!-- PAGE 4 : QUESTION -->
+    <div class="inside_card" id="page5">
+        <div class="inside_text">
+            <!-- LAST PAGE SONG -->
+        <audio
+    controls
+    class="last-song"
+    id="lastSong"
+    onclick="event.stopPropagation()">
+    <source src="LastSong.mp3" type="audio/mp3">
+</audio>
+
+
+            <h2>Will you be my Valentine? 💖</h2>
+
+            <div class="buttons" id="buttonBox">
+                <button id="yesBtn" onclick="yesClicked(event)">YES</button>
+                <button id="noBtn" onclick="noClicked(event)">NO</button>
+            </div>
+
+            <h2 id="resultText">SHE SAID YES 💕</h2>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let currentPage = 0;
+let noCount = 0;
+let swapped = false;
+
+function nextPage() {
+    const pages = document.querySelectorAll('.front_card, .inside_card');
+
+    if (currentPage < pages.length) {
+        pages[currentPage].classList.add('flip');
+        currentPage++;
+
+        // 🔥 AUTO-PLAY LAST SONG WHEN PAGE 5 OPENS
+        if (currentPage === pages.length - 1) {
+    const song = document.getElementById("lastSong");
+    if (song) {
+        setTimeout(() => song.play(), 600);
+    }
+}
+
+    }
+}
+
+
+function noClicked(e) {
+    e.stopPropagation();
+
+    const box = document.getElementById("buttonBox");
+    const yes = document.getElementById("yesBtn");
+    const no = document.getElementById("noBtn");
+
+    noCount++;
+
+    // First 2 clicks → swap YES & NO
+    if (noCount <= 2) {
+        swapped ? box.insertBefore(yes, no) : box.insertBefore(no, yes);
+        swapped = !swapped;
+        return;
+    }
+
+    // From 3rd click onward → NO runs farther each time
+const baseDistance = 60;
+const extraDistance = (noCount - 2) * 25;
+
+const maxX = box.offsetWidth - no.offsetWidth;
+const maxY = 200;
+
+const randomX = Math.min(
+    Math.random() * maxX,
+    baseDistance + extraDistance
+);
+
+const randomY = Math.min(
+    Math.random() * maxY,
+    baseDistance + extraDistance
+);
+
+no.style.position = "absolute";
+no.style.left = randomX + "px";
+no.style.top = randomY + "px";
+
+}
+
+
+
+function yesClicked(e) {
+    e.stopPropagation();
+
+    const no = document.getElementById("noBtn");
+    if (no) no.style.display = "none";
+
+    document.getElementById("resultText").style.display = "block";
+    launchHearts();
+}
+
+
+function launchHearts() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
